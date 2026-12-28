@@ -1,0 +1,32 @@
+# Reads the hotel's pages and weekly programme and leaves them as hotel.json in the "datos" branch.
+# Public repository, standard runner: free. Four short runs a day are plenty for hours that change once a week.
+name: Horarios del hotel
+on:
+  schedule:
+    - cron: '17 4,10,16,21 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: hotel, cancel-in-progress: false }
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm install --no-save --no-package-lock --ignore-scripts pdfjs-dist@6.5.438
+        working-directory: robot
+      - name: Leer
+        run: |
+          git fetch -q --depth 1 origin datos && git show FETCH_HEAD:hotel.json > anterior.json || cp datos/hotel.json anterior.json
+          cp anterior.json hotel-nuevo.json
+          node robot/scripts/vigilar.ts "$PWD/hotel-nuevo.json"
+      - name: Guardar
+        run: |
+          mkdir salida && cp hotel-nuevo.json salida/hotel.json && cd salida
+          git init -q -b datos
+          git add hotel.json
+          git -c user.name="robot" -c user.email="robot@users.noreply.github.com" commit -qm "Horarios $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" datos

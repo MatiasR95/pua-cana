@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Mapa y guía del hotel." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script>
+      /* A personal link (#name-code) installs with its own start address: on iPhone the installed app shares no storage with
+         Safari. There the icon has to keep the whole link, key included. A manifest is a public file and cannot carry the key,
+         so without one iOS saves the address on screen. Android shares storage and only needs the letter. */
+      var soy = /[?&]soy=([a-c])(&|$)/.exec(location.search)
+      var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+      if (ios && /(^#|[#&]k=)\w+-[\w-]+$/.test(location.hash)) document.querySelector('link[rel=manifest]').remove()
+      else if (soy) document.querySelector('link[rel=manifest]').setAttribute('href', './manifest-' + soy[1] + '.webmanifest')
+    </script>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Púa Cana" />
+    <title>Púa Cana</title>
+    <script type="module" crossorigin src="./assets/index-BVyLW-bk.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="./assets/gsap-QBvPoeng.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BU_Ri2jR.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
